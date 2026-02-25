@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>365 Days • For My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #b91119;
+            --red: #baacad;
+            --white: #9a8fac;
+            --bg-overlay: rgba(203, 15, 31, 0.068);
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #2D3748;
+            background: linear-gradient(var(--bg-overlay), var(--bg-overlay)), 
+                       /*url('https://www.transparenttextures.com/patterns/polaroid.png'),
+                     
+                    url('https://tse3.mm.bing.net/th/id/OIP.6j8BPhaZiwH-1FOpBe5SOgHaFj?pid=Api&h=220&P=0');*/
+                    url('https://i.pinimg.com/736x/37/fd/43/37fd4319928cc7bd4921e2d7c3a2db52.jpg');
+                       /* url('https://images.unsplash.com/photo-1554080353-a576cf803bda?auto=format&fit=crop&q=80&w=2000');*/
+            background-attachment: fixed;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            scroll-behavior: smooth;
+        }
+
+        header { text-align: center; margin-bottom: 50px; max-width: 700px; animation: fadeIn 1.5s; }
+        h1 { font-family: 'Caveat', cursive; font-size: clamp(3.5rem, 10vw, 5rem); color: var(--red); margin-bottom: 10px; text-shadow: 2px 2px 0px var(--white); }
+
+        #welcome-box {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(55, 38, 38, 0.1);
+            border: 2px solid var(--navy);
+            margin-bottom: 40px;
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; max-width: 1100px; width: 100%; }
+
+        .pocket {
+            background: var(--navy);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .pocket:hover { transform: translateY(-8px); background: #244376; }
+
+        .month-label {
+            font-weight: 700; font-size: 1.6rem; color: var(--white);
+            display: flex; align-items: center; justify-content: center; gap: 15px;
+        }
+
+        /* Dashed Heart Styling */
+        .heart-box { position: relative; width: 30px; height: 30px; display: inline-block; }
+        .heart-icon {
+            background-color: var(--red); display: inline-block; height: 15px; width: 15px;
+            position: relative; top: 5px; transform: rotate(-45deg);
+            border: 2px dashed var(--white); border-top: none; border-right: none;
+        }
+        .heart-icon:before, .heart-icon:after {
+            content: ""; background-color: var(--red); border-radius: 50%; height: 15px; width: 15px;
+            position: absolute; border: 2px dashed var(--white);
+        }
+        .heart-icon:before { top: -8px; left: 0; border-bottom: none; border-right: none; }
+        .heart-icon:after { left: 8px; top: 0; border-bottom: none; border-left: none; }
+
+        .content {
+            display: none; margin-top: 25px; background: var(--white); padding: 20px;
+            border-radius: 15px; text-align: left; border-top: 5px solid var(--red);
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        .pocket.open { background: var(--red); }
+        .pocket.open .heart-icon, .pocket.open .heart-icon:before, .pocket.open .heart-icon:after { background-color: var(--navy); }
+        .pocket.open .content { display: block; }
+
+        #secret-envelope { display: none; max-width: 700px; margin: 40px auto; background: var(--white); border: 3px solid var(--navy); padding: 40px; border-radius: 25px; text-align: center; }
+
+        #counter-container {
+            background: var(--navy); color: var(--white); padding: 40px; border-radius: 30px;
+            text-align: center; width: 100%; max-width: 800px; margin-top: 60px;
+        }
+
+        .timer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
+        .timer-unit { font-size: 2.2rem; font-weight: 700; }
+        .timer-label { font-size: 0.8rem; text-transform: uppercase; opacity: 0.8; }
+
+        button { background: var(--navy); color: white; border: none; padding: 16px 40px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        button:hover { background: var(--red); transform: scale(1.05); }
+
+        iframe { border-radius: 12px; width: 100%; height: 80px; margin-top: 15px; border: none; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Memories with Sugar</h1>
+        <div id="welcome-box">
+            <p style="line-height: 1.8; font-size: 1.1rem;">
+                Hi baby. It's crazy to think that we've been together for a year now, and it's crazier to think that a random dm brought someone I wouldn't trade the world for to me. You've been my safe place, constant through the highs and lows and I am utterly and completely in love with you. Decided to do a little something for you and I hope it makes you smile as much as it made me while I created this. 
+                          
+            </p>
+        <a href="collection.html">
+            <button onclick="startJourney()">Open the Collection
+               
+                    
+                
+            
+                <div id="secret-envelope">
+                    <h2 style="color: var(--red); font-family: 'Caveat'; font-size: 3.5rem;">Final Entry</h2>
+                    <p style="font-size: 1.2rem;">Every song and every memory led us here. One year down, forever to go.</p>
+                </div>
+            
+            </button>
+        </a>
+            <div id="intro-music" style="display:none; margin-top: 25px;">
+                <iframe src="YOUR_INTRO_SPOTIFY_EMBED_LINK"></iframe>
+            </div>
+        </div>
+    </header>
+
+   <!--- <div class="grid" id="main-grid"></div>
+
+    
+    <div id="secret-envelope"  background="var(--navy)" color="var(--white)" >
+        <h2 style="color: var(--red); font-family: 'Caveat'; font-size: 3.5rem;">Final Entry</h2>
+        <p style="font-size: 1.2rem;">Every song and every memory led us here. One year down, forever to go.</p>
+    </div> 
+
+    <div id="counter-container">
+        <div style="font-weight: 700; letter-spacing: 2px; margin-bottom: 10px; opacity: 0.9;">SYSTEM UPTIME</div>
+        <div class="timer-grid">
+            <div><div id="days" class="timer-unit">0</div><div class="timer-label">Days</div></div>
+            <div><div id="hours" class="timer-unit">0</div><div class="timer-label">Hours</div></div>
+            <div><div id="minutes" class="timer-unit">0</div><div class="timer-label">Mins</div></div>
+            <div><div id="seconds" class="timer-unit">0</div><div class="timer-label">Secs</div></div>
+        </div>
+    </div>
+
+    <script>
+        // 1. DATA SECTION: EDIT YOUR MEMORIES AND SONGS HERE
+        const monthsData = [
+            { name: "March", icon: "🌸", memory: "Your March memory...", song:"https://open.spotify.com/embed/track/3AJwUDP919kvQ9QcozQPxg?utm_source=generator" },
+            { name: "April", icon: "☁️", memory: "Your April memory...", song:"https://open.spotify.com/embed/track/7zku2rvsa345C0kwQ4OEyZ?utm_source=generator"},
+            { name: "May", icon: "🌿", memory: "Your May memory...", song:"https://open.spotify.com/embed/track/4Mq3cWI9k0DO9sMe6Ylqr2?utm_source=generator" },
+            { name: "June", icon: "🎃", memory: "Your October memory...", song:"https://open.spotify.com/embed/track/1p8MK9zOu7tfDJeS0qk2MM?utm_source=generator"},
+            { name: "July", icon: "🍦", memory: "Your July memory...", song:"https://open.spotify.com/embed/track/3jjujdWJ72nww5eGnfs2E7?utm_source=generator"},
+            { name: "August", icon: "🌊", memory: "Your August memory...", song:"https://open.spotify.com/embed/track/2psRActEWsTlYYd7EDoyVR?utm_source=generator"},
+           // { name: "September", icon: "🍂", memory: "Your September memory...", song:"https://open.spotify.com/embed/track/7bPWdJgx8vek7S5i5yAtvG?utm_source=generator"},
+           // { name: "October", icon: "🎃", memory: "Your October memory...", song:"https://open.spotify.com/embed/track/1p8MK9zOu7tfDJeS0qk2MM?utm_source=generator"},
+            { name: "November", icon: "🧣", memory: "Your November memory...", song:"https://open.spotify.com/embed/track/3r0S9KmnTN5I9ohMd37d1f?utm_source=generator"},
+            // { name: "December", icon: "❄️", memory: "Your December memory...", song: "SPOTIFY_EMBED_LINK_10" },
+            { name: "January", icon: "✨", memory: "Your January memory...", song:"https://open.spotify.com/embed/track/16ilarx3v35s8fwqrIp01v?utm_source=generator"},
+            { name: "February", icon: "❤️", memory: "Happy Anniversary!", song:"https://open.spotify.com/embed/track/3oTuTpF1F3A7rEC6RKsMRz?utm_source=generator" }
+        ];
+
+        // 2. GENERATE POCKETS AUTOMATICALLY
+        const grid = document.getElementById('main-grid');
+        monthsData.forEach((item, index) => {
+            const pocket = document.createElement('div');
+            pocket.className = 'pocket';
+            pocket.onclick = function() { togglePocket(this, index + 1); };
+            pocket.innerHTML = `
+                <div class="month-label">${item.name} <div class="heart-box"><div class="heart-icon"></div></div></div>
+                <div class="content">
+                    <p>${item.memory}</p>
+                    <iframe src="${item.song}" frameborder="0" allow="encrypted-media"></iframe>
+                </div>
+            `;
+            grid.appendChild(pocket);
+        });
+
+        // 3. LOGIC SECTION
+        let opened = new Set();
+        function startJourney() {
+            document.getElementById('intro-music').style.display = 'block';
+            document.getElementById('main-grid').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function togglePocket(el, id) {
+            el.classList.toggle('open');
+            if(el.classList.contains('open')) {
+                opened.add(id);
+                if(opened.size >= 12) document.getElementById('secret-envelope').style.display = 'block';
+            }
+        }
+
+        // SET ANNIVERSARY DATE: (Year, Month Index 0-11, Day)
+        const startDate = new Date("February 27, 2025 00:00:00");
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+            document.getElementById('days').innerText = Math.floor(diff / 86400000);
+            document.getElementById('hours').innerText = Math.floor((diff / 3600000) % 24);
+            document.getElementById('minutes').innerText = Math.floor((diff / 60000) % 60);
+            document.getElementById('seconds').innerText = Math.floor((diff / 1000) % 60);
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script> */ -->
+</body>
+</html>

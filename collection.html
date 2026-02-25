@@ -1,0 +1,202 @@
+<style>
+    :root {
+        --navy: #b91119;
+        --red: #baacad;
+        --white: #9a8fac;
+        --bg-overlay: rgba(203, 15, 31, 0.068);
+    }
+
+    body {
+        margin: 0;
+        padding: 40px 20px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #2D3748;
+        background: linear-gradient(var(--bg-overlay), var(--bg-overlay)), 
+                   /*url('https://www.transparenttextures.com/patterns/polaroid.png'),
+                 
+                url('https://tse3.mm.bing.net/th/id/OIP.6j8BPhaZiwH-1FOpBe5SOgHaFj?pid=Api&h=220&P=0');*/
+                url('https://i.pinimg.com/736x/37/fd/43/37fd4319928cc7bd4921e2d7c3a2db52.jpg');
+                   /* url('https://images.unsplash.com/photo-1554080353-a576cf803bda?auto=format&fit=crop&q=80&w=2000');*/
+        background-attachment: fixed;
+        background-size: cover;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        scroll-behavior: smooth;
+    }
+
+    header { text-align: center; margin-bottom: 50px; max-width: 700px; animation: fadeIn 1.5s; }
+    h3 { font-family: 'Caveat', cursive; font-size: clamp(3.5rem, 5vw, 3rem); color: var(--red); margin-bottom: 10px; text-shadow: 2px 2px 0px var(--white); }
+
+    #welcome-box {
+        background: var(--white);
+        padding: 35px;
+        border-radius: 24px;
+        box-shadow: 0 15px 35px rgba(55, 38, 38, 0.1);
+        border: 2px solid var(--navy);
+        margin-bottom: 40px;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; max-width: 1100px; width: 100%; }
+
+    .pocket {
+        background: var(--navy);
+        border-radius: 20px;
+        padding: 30px 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .pocket:hover { transform: translateY(-8px); background: #244376; }
+
+    .month-label {
+        font-weight: 700; font-size: 1.6rem; color: var(--white);
+        display: flex; align-items: center; justify-content: center; gap: 15px;
+    }
+
+    /* Dashed Heart Styling */
+    .heart-box { position: relative; width: 30px; height: 30px; display: inline-block; }
+    .heart-icon {
+        background-color: var(--red); display: inline-block; height: 15px; width: 15px;
+        position: relative; top: 5px; transform: rotate(-45deg);
+        border: 2px dashed var(--white); border-top: none; border-right: none;
+    }
+    .heart-icon:before, .heart-icon:after {
+        content: ""; background-color: var(--red); border-radius: 50%; height: 15px; width: 15px;
+        position: absolute; border: 2px dashed var(--white);
+    }
+    .heart-icon:before { top: -8px; left: 0; border-bottom: none; border-right: none; }
+    .heart-icon:after { left: 8px; top: 0; border-bottom: none; border-left: none; }
+
+    .content {
+        display: none; margin-top: 25px; background: var(--white); padding: 20px;
+        border-radius: 15px; text-align: left; border-top: 5px solid var(--red);
+        animation: slideIn 0.4s ease forwards;
+    }
+
+    .pocket.open { background: var(--red); }
+    .pocket.open .heart-icon, .pocket.open .heart-icon:before, .pocket.open .heart-icon:after { background-color: var(--navy); }
+    .pocket.open .content { display: block; }
+
+    #secret-envelope { max-width: 700px; margin: 40px auto; background: var(--white); border: 3px solid var(--navy); padding: 40px; border-radius: 25px; text-align: center; }
+
+    #counter-container {
+        background: var(--navy); color: var(--white); padding: 40px; border-radius: 30px;
+        text-align: center; width: 100%; max-width: 800px; margin-top: 60px;
+    }
+
+    .timer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
+    .timer-unit { font-size: 2.2rem; font-weight: 700; }
+    .timer-label { font-size: 0.8rem; text-transform: uppercase; opacity: 0.8; }
+
+    button { background: var(--navy); color: white; border: none; padding: 16px 40px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+    button:hover { background: var(--red); transform: scale(1.05); }
+
+    iframe { border-radius: 12px; width: 100%; height: 80px; margin-top: 15px; border: none; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+
+<body>
+    
+
+<h3>A memory for each month</h3>
+<h4>and a song I think is cute</h4>
+<div class="grid" id="main-grid"></div>
+
+
+    
+    <div id="secret-envelope"  background="var(--navy)" color="var(--white)" >
+        <h3 style="color: var(--blue); font-family: 'Caveat'; font-size: 2.5rem;">Hi Feranmi</h3>
+        <p style="font-size: 1.2rem;"> 
+            I have so much to say, about you, about us. You've been the best, and every moment we've ever shared are moments that keep me going, day after day- 
+            sitting with you during chapel services and holding your hand, watching whatever youtube video you're watching in your office, walking back to the hall after class, taking evening strolls on the weekends, making up after arguments and just being with each other. 
+            I'm so grateful we met, and we stayed long enough to find out how much we needed each other, because I don't know how the past year would have been for me without you. 
+            It takes a lot to stay committed to being better for one another, but being with you makes it a lot easier, because everything I do for you, I know you would do even more for me. 
+            You have been my safe space, the one person I can be myself with, without fear of judgement, without feeling like I need to hide parts of me.
+            You've consistently and consciously put in effort to know me better, understand me better, love me better. You're always there to encourage me, support me, tell me the harsh truths when I need it and be the absolute best friend a girl could ever ask for.
+            I love you, so so much, and I hope and pray that I'm able to love you even better with every passing day.
+            <br>
+            <br>
+            Today makes it 23 years since your mum passed. I know she loved you more than words can put together, and that she would be proud of the man you've become, despite everything life has thrown at you.
+            <br>
+            <br> One year down, forever to go.
+            <br>
+            <br> I love you, now and always❤️.
+        </p>
+    </div> 
+
+    <div id="counter-container">
+        <div style="font-weight: 700; letter-spacing: 2px; margin-bottom: 10px; opacity: 0.9;">SYSTEM UPTIME</div>
+        <div class="timer-grid">
+            <div><div id="days" class="timer-unit">0</div><div class="timer-label">Days</div></div>
+            <div><div id="hours" class="timer-unit">0</div><div class="timer-label">Hours</div></div>
+            <div><div id="minutes" class="timer-unit">0</div><div class="timer-label">Mins</div></div>
+            <div><div id="seconds" class="timer-unit">0</div><div class="timer-label">Secs</div></div>
+        </div>
+    </div>
+
+    <script>
+        // 1. DATA SECTION: EDIT YOUR MEMORIES AND SONGS HERE
+        const monthsData = [
+            { name: "March", icon: "🌸", memory: "We'd just gotten together, and it was really just a very cute period of time, I'm obsessed, you're obsessed, y'know, spending every possible moment talking.", song:"https://open.spotify.com/embed/track/3AJwUDP919kvQ9QcozQPxg?utm_source=generator" },
+            { name: "April", icon: "☁️", memory: "I have 2 favourite memories here. More like 3 or 4 even. The day we both watched my competition thing. Seeing you be so proud of me is something I wouldn't trade for anything. Then your birthday, because making you happy makes me happy. And then you made my birthday literally the best. ", song:"https://open.spotify.com/embed/track/7zku2rvsa345C0kwQ4OEyZ?utm_source=generator"},
+            { name: "May", icon: "🌿", memory: "Took me a minute to think but May was a stressful month for me, the whole NSChE thing was getting to me badd, and handling that, school, my relationship with you, it was really not the easiest period for me. But you were more than patient, I mean we did have some off days but you were there at every moment for me.", song:"https://open.spotify.com/embed/track/4Mq3cWI9k0DO9sMe6Ylqr2?utm_source=generator" },
+            { name: "June", icon: "🎃", memory: "June was a calm month to an extent, spent more time figuring out ourselves. We had a lot of arguments, unnecessary ones too, and we got better with talking things out. Oh and you always came in clutch for me every time I wanted to go to caf without having to go to caf. I really really appreciated everytime you went out of your way for me.", song:"https://open.spotify.com/embed/track/1p8MK9zOu7tfDJeS0qk2MM?utm_source=generator"},
+            { name: "July", icon: "🍦", memory: "My favourite memory here was the time we spent together on the last day of the semester, regardless of how the day ended. It was pretty rough though, that day and the following days but regardless we still made it out.", song:"https://open.spotify.com/embed/track/3jjujdWJ72nww5eGnfs2E7?utm_source=generator"},
+            { name: "August", icon: "🌊", memory: "A lot happened in August, especially for you; everything that happened with you, your family, it made me understand the kind of person you are even better- someone who knows how to step up for those he loves, knows how to manage his emotions and make decisions even when it's not easy, and someone who knows how to love regardless.", song:"https://open.spotify.com/embed/track/2psRActEWsTlYYd7EDoyVR?utm_source=generator"},
+            { name: "September", icon: "🍂", memory: "IT was another crazy period of my life, different level stress but having you made it more bearable. We had a lot of arguments, tough conversations but we always came through for each other at the end of the day.", song:"https://open.spotify.com/embed/track/7bPWdJgx8vek7S5i5yAtvG?utm_source=generator"},
+            { name: "October", icon: "🎃", memory: "Watching you actually wrap up your degree, graduate and start the next phase of your life were moments that I wouldn't trade for anything. Through all of them I was super super proud of you,and happy that I got to share them with you. ", song:"https://open.spotify.com/embed/track/6b37xrsNCWYIUphFBazqD6?utm_source=generator"},
+            { name: "November", icon: "🧣", memory: "Yeah this was a rough month. Adjusting to what our lives had changed to be wasn't as easy as I really thought it would be, or as easy as it sounded in conversations. We both had to learn constantly and consciously work on being better for each other. And for you, I'll always be better.", song:"https://open.spotify.com/embed/track/3r0S9KmnTN5I9ohMd37d1f?utm_source=generator"},
+            { name: "December", icon: "❄️", memory: "Started off as a rough month too, but we made a lot of progress together; better communication, difficult conversations and learning patience. It did stretch me, I guess being with someone you really love shows you the cracks you have in yourself and pushes you to want to change, because it's no longer just about you. ", song:"https://open.spotify.com/embed/track/3XVBdLihbNbxUwZosxcGuJ?utm_source=generator"},
+            { name: "January", icon: "✨", memory: "New year, new start. Things were a lot better this time around, and although it still had its ups and downs, navigating them became a lot more easier.", song:"https://open.spotify.com/embed/track/16ilarx3v35s8fwqrIp01v?utm_source=generator"},
+            { name: "February", icon: "❤️", memory: "We've come such a long way baby, and I'm grateful for it all. You've shown up for me at every point, you've made it easier to love and allow myself to be loved as well. Happy anniversary my love ❤️. ", song:"https://open.spotify.com/embed/track/3oTuTpF1F3A7rEC6RKsMRz?utm_source=generator" }
+        ];
+
+        // 2. GENERATE POCKETS AUTOMATICALLY
+        const grid = document.getElementById('main-grid');
+        monthsData.forEach((item, index) => {
+            const pocket = document.createElement('div');
+            pocket.className = 'pocket';
+            pocket.onclick = function() { togglePocket(this, index + 1); };
+            pocket.innerHTML = `
+                <div class="month-label">${item.name} <div class="heart-box"><div class="heart-icon"></div></div></div>
+                <div class="content">
+                    <p>${item.memory}</p>
+                    <iframe src="${item.song}" frameborder="0" allow="encrypted-media"></iframe>
+                </div>
+            `;
+            grid.appendChild(pocket);
+        });
+
+        // 3. LOGIC SECTION
+        let opened = new Set();
+        function startJourney() {
+            document.getElementById('intro-music').style.display = 'block';
+            document.getElementById('main-grid').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function togglePocket(el, id) {
+            el.classList.toggle('open');
+            if(el.classList.contains('open')) {
+                opened.add(id);
+                if(opened.size >= 12) document.getElementById('secret-envelope').style.display = 'block';
+            }
+        }
+
+        // SET ANNIVERSARY DATE: (Year, Month Index 0-11, Day)
+        const startDate = new Date("February 27, 2025 00:00:00");
+        function updateTimer() {
+            const now = new Date();
+            const diff = now - startDate;
+            document.getElementById('days').innerText = Math.floor(diff / 86400000);
+            document.getElementById('hours').innerText = Math.floor((diff / 3600000) % 24);
+            document.getElementById('minutes').innerText = Math.floor((diff / 60000) % 60);
+            document.getElementById('seconds').innerText = Math.floor((diff / 1000) % 60);
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+    </body>
